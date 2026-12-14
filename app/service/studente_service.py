@@ -1,6 +1,7 @@
 from sqlalchemy import select
-from app.db.database import SessionLocal
-from app.db.model.models import Studente
+from app.infrastructure.db.database import SessionLocal
+from app.infrastructure.db.model.models import Studente
+
 
 def crea_studente(nome, cognome, data_nascita):
     with SessionLocal.begin() as session:
@@ -9,6 +10,7 @@ def crea_studente(nome, cognome, data_nascita):
         session.flush()
         print(studente)
         return studente
+
 
 def get_studenti():
     with SessionLocal() as session:
@@ -19,14 +21,17 @@ def get_studenti():
     for studente in studenti:
         print(studente.id, studente.nome, studente.cognome)
 
+
 def get_studente_by_id(studente_id):
     with SessionLocal() as session:
         return session.get(Studente, studente_id)
+
 
 def cerca_studenti(cognome):
     with SessionLocal() as session:
         query = select(Studente).where(Studente.cognome == cognome)
         return session.scalars(query).all()
+
 
 def modifica_studente(studente_id, nome, cognome):
     with SessionLocal.begin() as session:
@@ -36,6 +41,7 @@ def modifica_studente(studente_id, nome, cognome):
         studente.nome = nome
         studente.cognome = cognome
         return True
+
 
 def elimina_studente(studente_id):
     with SessionLocal.begin() as session:
