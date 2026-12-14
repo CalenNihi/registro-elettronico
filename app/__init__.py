@@ -1,11 +1,13 @@
 from flask import Blueprint, Flask, current_app, g, request
 from app.api.prova import bp as prova_bp
+from app.api.student import bp as student_bp
+
 from app.infrastructure.db import session as db_session
 from app.infrastructure.db.settings import Settings
 from app.infrastructure.db.uow import UnitOfWork
 from app.infrastructure.db.session import init_db
 
-api_bp = Blueprint("api", __name__, url_prefix="/bio/api")
+api_bp = Blueprint("api", __name__, url_prefix="/re/api")
 
 
 def create_app():
@@ -17,6 +19,8 @@ def create_app():
     init_db(Settings.DATABASE_URL, echo=Settings.SQL_ECHO)
 
     api_bp.register_blueprint(prova_bp, url_prefix="/prova")
+    api_bp.register_blueprint(student_bp, url_prefix="/student")
+
     app.register_blueprint(api_bp)
 
     session = db_session.SessionFactory()
